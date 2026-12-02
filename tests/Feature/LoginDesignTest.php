@@ -30,7 +30,7 @@ class LoginDesignTest extends TestCase
             $html
         );
         $this->assertStringContainsString('Plataforma administrativa institucional', $html);
-        $this->assertStringContainsString(date('Y') . ' Next Level School', $html, 'falta el copyright');
+        $this->assertStringContainsString(date('Y').' Next Level School', $html, 'falta el copyright');
     }
 
     public function test_la_fila_de_funcionalidades_muestra_los_cuatro_modulos(): void
@@ -88,7 +88,7 @@ class LoginDesignTest extends TestCase
     {
         $html = $this->login();
 
-        $this->assertStringContainsString('action="' . route('login') . '"', $html);
+        $this->assertStringContainsString('action="'.route('login').'"', $html);
         $this->assertStringContainsString('Ingresar', $html, 'el boton debe tener etiqueta visible');
         $this->assertStringContainsString('fa-arrow-right', $html, 'el boton debe llevar la flecha');
         $this->assertStringContainsString('btn-login', $html);
@@ -136,7 +136,7 @@ class LoginDesignTest extends TestCase
     {
         $html = $this->get('/forgot-password')->assertOk()->getContent();
 
-        $this->assertStringContainsString('action="' . route('password.email') . '"', $html);
+        $this->assertStringContainsString('action="'.route('password.email').'"', $html);
         $this->assertMatchesRegularExpression('/<input[^>]*name="email"/', $html);
         $this->assertStringContainsString('placeholder="usuario@nextlevel.edu.pe"', $html);
         $this->assertStringContainsString('¿Olvidaste tu contraseña?', $html);
@@ -149,12 +149,12 @@ class LoginDesignTest extends TestCase
     {
         $token = 'token-de-prueba-123';
 
-        $html = $this->get('/reset-password/' . $token . '?email=admin@nextlevel.edu.pe')
+        $html = $this->get('/reset-password/'.$token.'?email=admin@nextlevel.edu.pe')
             ->assertOk()
             ->getContent();
 
-        $this->assertStringContainsString('action="' . route('password.reset.update') . '"', $html);
-        $this->assertStringContainsString('value="' . $token . '"', $html, 'debe viajar el token');
+        $this->assertStringContainsString('action="'.route('password.reset.update').'"', $html);
+        $this->assertStringContainsString('value="'.$token.'"', $html, 'debe viajar el token');
         $this->assertStringContainsString('name="password"', $html);
         $this->assertStringContainsString('name="password_confirmation"', $html);
         $this->assertStringContainsString('admin@nextlevel.edu.pe', $html, 'debe conservar el correo recibido');

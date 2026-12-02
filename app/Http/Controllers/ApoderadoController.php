@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ApoderadoRequest;
-use App\Models\Apoderado;
 use App\Models\Alumno;
+use App\Models\Apoderado;
 use App\Traits\RegistraMovimientos;
 use Illuminate\Http\Request;
 
@@ -29,7 +29,8 @@ class ApoderadoController extends Controller
         if (auth()->user()->role === 'cajero') {
             return abort(403, 'Sin permisos');
         }
-        $alumnos = Alumno::where('estado','ACTIVO')->orderBy('apellidos')->orderBy('nombres')->get();
+        $alumnos = Alumno::where('estado', 'ACTIVO')->orderBy('apellidos')->orderBy('nombres')->get();
+
         return view('apoderados.create', compact('alumnos'));
     }
 
@@ -49,12 +50,13 @@ class ApoderadoController extends Controller
         );
 
         return redirect()->route('apoderados.index')
-                        ->with('success', '¡Apoderado creado exitosamente!');
+            ->with('success', '¡Apoderado creado exitosamente!');
     }
 
     public function show(Apoderado $apoderado)
     {
         $apoderado->load(['alumnos.grado.nivel']);
+
         return view('apoderados.show', compact('apoderado'));
     }
 
@@ -63,8 +65,9 @@ class ApoderadoController extends Controller
         if (auth()->user()->role === 'cajero') {
             return abort(403, 'Sin permisos');
         }
-        $alumnos = Alumno::where('estado','ACTIVO')->orderBy('apellidos')->orderBy('nombres')->get();
+        $alumnos = Alumno::where('estado', 'ACTIVO')->orderBy('apellidos')->orderBy('nombres')->get();
         $alumnosVinculados = $apoderado->alumnos()->pluck('alumnos.id_alumno')->all();
+
         return view('apoderados.edit', compact('apoderado', 'alumnos', 'alumnosVinculados'));
     }
 
@@ -89,7 +92,7 @@ class ApoderadoController extends Controller
         );
 
         return redirect()->route('apoderados.index')
-                        ->with('success', '¡Apoderado actualizado exitosamente!');
+            ->with('success', '¡Apoderado actualizado exitosamente!');
     }
 
     public function destroy(Apoderado $apoderado)
@@ -114,7 +117,7 @@ class ApoderadoController extends Controller
         );
 
         return redirect()->route('apoderados.index')
-                        ->with('success', '¡Apoderado eliminado exitosamente!');
+            ->with('success', '¡Apoderado eliminado exitosamente!');
     }
 
     /**

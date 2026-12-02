@@ -2,19 +2,14 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-use App\Models\User;
 use App\Models\Caja;
-use App\Models\Matricula;
 use App\Models\ConceptoCobro;
 use App\Models\CuentaPorCobrar;
+use App\Models\Matricula;
 use App\Models\Pago;
-use App\Models\PagoDetalle;
-use App\Models\ComprobantePago;
-use App\Models\MovimientoCaja;
-use App\Models\RegistroMovimiento;
-use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class PagoTest extends TestCase
 {
@@ -147,13 +142,13 @@ class PagoTest extends TestCase
             'registrado_por' => $user->id,
         ]);
 
-        $response = $this->delete('/pagos/' . $pago->id_pago);
+        $response = $this->delete('/pagos/'.$pago->id_pago);
 
         $response->assertStatus(403);
         $this->assertDatabaseHas('pagos', ['id_pago' => $pago->id_pago]);
     }
 
-    public function test_pago_parcial_deja_la_cuenta_en_PARCIAL(): void
+    public function test_pago_parcial_deja_la_cuenta_en_parcial(): void
     {
         $user = User::factory()->create(['role' => 'secretaria']);
         $this->actingAs($user);

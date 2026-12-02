@@ -31,17 +31,17 @@ return new class extends Migration
             $table->index(['id_caja', 'fecha_movimiento', 'estado'], 'idx_movimientos_caja_reporte');
 
             $table->foreign('id_caja', 'fk_movimientos_caja')
-                  ->references('id_caja')
-                  ->on('cajas');
+                ->references('id_caja')
+                ->on('cajas');
             $table->foreign('id_pago', 'fk_movimientos_pago')
-                  ->references('id_pago')
-                  ->on('pagos');
+                ->references('id_pago')
+                ->on('pagos');
             $table->foreign('id_gasto', 'fk_movimientos_gasto')
-                  ->references('id_gasto')
-                  ->on('gastos');
+                ->references('id_gasto')
+                ->on('gastos');
             $table->foreign('registrado_por', 'fk_movimientos_registrado_por')
-                  ->references('id')
-                  ->on('users');
+                ->references('id')
+                ->on('users');
         });
     }
 

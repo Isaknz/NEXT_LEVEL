@@ -26,9 +26,9 @@ return new class extends Migration
             $table->index('id_pago', 'idx_comprobantes_pago_pago');
 
             $table->foreign('id_pago', 'fk_comprobantes_pago_pago')
-                  ->references('id_pago')
-                  ->on('pagos')
-                  ->onUpdate('cascade');
+                ->references('id_pago')
+                ->on('pagos')
+                ->onUpdate('cascade');
         });
     }
 

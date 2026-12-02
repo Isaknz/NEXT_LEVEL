@@ -24,7 +24,7 @@ class PagoRequest extends FormRequest
             'fecha_pago' => ['required', 'date', 'before_or_equal:'.now()->endOfDay()->format('Y-m-d H:i:s')],
             'metodo_pago' => 'required|in:EFECTIVO,YAPE,PLIN,TRANSFERENCIA,TARJETA,OTRO',
             'numero_operacion' => 'nullable|string|max:100',
-            'monto_total' => 'required|numeric|min:0.01',
+            'monto_total' => 'nullable|numeric|min:0',
             'observaciones' => 'nullable|string|max:500',
             'cuentas' => 'required|array|min:1',
             'cuentas.*.id_cuenta' => 'required|exists:cuentas_por_cobrar,id_cuenta|distinct',

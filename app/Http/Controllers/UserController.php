@@ -7,6 +7,7 @@ use App\Http\Requests\UserUpdateRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -26,6 +27,7 @@ class UserController extends Controller
         if (auth()->user()->role === 'cajero') {
             return abort(403, 'Sin permisos');
         }
+
         return view('users.create');
     }
 
@@ -43,14 +45,14 @@ class UserController extends Controller
         try {
             $user->sendEmailVerificationNotification();
         } catch (\Throwable $e) {
-            \Log::warning('No se pudo enviar el correo de verificación', [
+            Log::warning('No se pudo enviar el correo de verificación', [
                 'user_id' => $user->id,
                 'error' => $e->getMessage(),
             ]);
         }
 
         return redirect()->route('users.index')
-                        ->with('success', '¡Usuario creado exitosamente!');
+            ->with('success', '¡Usuario creado exitosamente!');
     }
 
     public function show(User $user)
@@ -63,6 +65,7 @@ class UserController extends Controller
         if (auth()->user()->role === 'cajero') {
             return abort(403, 'Sin permisos');
         }
+
         return view('users.edit', compact('user'));
     }
 
@@ -80,10 +83,10 @@ class UserController extends Controller
 
         if ($eraAdminActivo && ! $seguiraAdminActivo && $this->esUltimoAdminActivo($user)) {
             return redirect()->route('users.index')
-                            ->with('error', 'No puedes degradar ni desactivar al último administrador activo');
+                ->with('error', 'No puedes degradar ni desactivar al último administrador activo');
         }
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
             unset($validated['password']);
@@ -92,7 +95,7 @@ class UserController extends Controller
         $user->update($validated);
 
         return redirect()->route('users.index')
-                        ->with('success', '¡Usuario actualizado exitosamente!');
+            ->with('success', '¡Usuario actualizado exitosamente!');
     }
 
     public function destroy(User $user)
@@ -103,19 +106,19 @@ class UserController extends Controller
         // No permitir eliminarse a sí mismo
         if ($user->id === auth()->id()) {
             return redirect()->route('users.index')
-                            ->with('error', 'No puedes eliminar tu propio usuario');
+                ->with('error', 'No puedes eliminar tu propio usuario');
         }
 
         // No permitir eliminar al último administrador activo.
         if ($user->role === 'admin' && $user->estado === 'activo' && $this->esUltimoAdminActivo($user)) {
             return redirect()->route('users.index')
-                            ->with('error', 'No puedes eliminar al último administrador activo');
+                ->with('error', 'No puedes eliminar al último administrador activo');
         }
 
         $user->delete();
 
         return redirect()->route('users.index')
-                        ->with('success', '¡Usuario eliminado exitosamente!');
+            ->with('success', '¡Usuario eliminado exitosamente!');
     }
 
     /**

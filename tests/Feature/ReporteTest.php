@@ -2,16 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\Caja;
+use App\Models\ConceptoCobro;
+use App\Models\CuentaPorCobrar;
+use App\Models\Matricula;
+use App\Models\Pago;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\User;
-use App\Models\Alumno;
-use App\Models\Matricula;
-use App\Models\CuentaPorCobrar;
-use App\Models\ConceptoCobro;
-use App\Models\Caja;
-use App\Models\Pago;
-use Illuminate\Support\Facades\Hash;
 
 class ReporteTest extends TestCase
 {

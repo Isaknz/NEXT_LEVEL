@@ -34,31 +34,31 @@ return new class extends Migration
             $table->index('id_ciclo', 'idx_matriculas_ciclo');
 
             $table->foreign('id_alumno', 'fk_matriculas_alumno')
-                  ->references('id_alumno')
-                  ->on('alumnos')
-                  ->onUpdate('cascade');
+                ->references('id_alumno')
+                ->on('alumnos')
+                ->onUpdate('cascade');
             $table->foreign('id_periodo', 'fk_matriculas_periodo')
-                  ->references('id_periodo')
-                  ->on('periodos_academicos')
-                  ->onUpdate('cascade');
+                ->references('id_periodo')
+                ->on('periodos_academicos')
+                ->onUpdate('cascade');
             $table->foreign('id_nivel', 'fk_matriculas_nivel')
-                  ->references('id_nivel')
-                  ->on('niveles')
-                  ->onUpdate('cascade');
+                ->references('id_nivel')
+                ->on('niveles')
+                ->onUpdate('cascade');
             $table->foreign(['id_grado', 'id_nivel'], 'fk_matriculas_grado_nivel')
-                  ->references(['id_grado', 'id_nivel'])
-                  ->on('grados');
+                ->references(['id_grado', 'id_nivel'])
+                ->on('grados');
             $table->foreign(['id_ciclo', 'id_periodo'], 'fk_matriculas_ciclo_periodo')
-                  ->references(['id_ciclo', 'id_periodo'])
-                  ->on('ciclos_academia');
+                ->references(['id_ciclo', 'id_periodo'])
+                ->on('ciclos_academia');
             $table->foreign('registrado_por', 'fk_matriculas_registrado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
             $table->foreign('updated_by', 'fk_matriculas_updated_by')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
         });
     }
 

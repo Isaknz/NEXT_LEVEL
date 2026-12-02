@@ -12,6 +12,7 @@ class Gasto extends Model
     use HasFactory;
 
     protected $table = 'gastos';
+
     protected $primaryKey = 'id_gasto';
 
     protected $fillable = [
@@ -76,9 +77,9 @@ class Gasto extends Model
                 $q->where(function ($inner) use ($request) {
                     $b = $request->busqueda;
                     $inner->where('codigo', 'LIKE', "%{$b}%")
-                          ->orWhere('concepto', 'LIKE', "%{$b}%")
-                          ->orWhere('proveedor', 'LIKE', "%{$b}%")
-                          ->orWhere('numero_comprobante', 'LIKE', "%{$b}%");
+                        ->orWhere('concepto', 'LIKE', "%{$b}%")
+                        ->orWhere('proveedor', 'LIKE', "%{$b}%")
+                        ->orWhere('numero_comprobante', 'LIKE', "%{$b}%");
                 });
             });
     }

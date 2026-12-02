@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class RegistroMovimiento extends Model
 {
     protected $table = 'registro_movimientos';
+
     protected $primaryKey = 'id_registro';
 
     // IMPORTANTE: La tabla solo tiene created_at, no updated_at
@@ -45,7 +46,7 @@ class RegistroMovimiento extends Model
 
     public function getAccionColorAttribute()
     {
-        return match($this->accion) {
+        return match ($this->accion) {
             'CREAR' => 'green',
             'ACTUALIZAR' => 'blue',
             'ELIMINAR' => 'red',
@@ -61,7 +62,7 @@ class RegistroMovimiento extends Model
 
     public function getAccionIconoAttribute()
     {
-        return match($this->accion) {
+        return match ($this->accion) {
             'CREAR' => 'fa-plus-circle',
             'ACTUALIZAR' => 'fa-edit',
             'ELIMINAR' => 'fa-trash',

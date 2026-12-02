@@ -2,10 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\Alumno;
+use App\Models\Caja;
+use App\Models\Facultad;
+use App\Models\Matricula;
+use App\Models\Nivel;
+use App\Models\Pago;
+use App\Models\PeriodoAcademico;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
-use App\Models\User;
 
 /**
  * Guarda de regresión: verifica que ninguna ruta GET de la aplicación
@@ -50,7 +57,7 @@ class RouteHealthTest extends TestCase
                 continue;
             }
 
-            $estado = $this->httpStatus('GET', '/' . ltrim($ruta->uri(), '/'));
+            $estado = $this->httpStatus('GET', '/'.ltrim($ruta->uri(), '/'));
 
             if ($estado >= 500) {
                 $fallas[] = "{$nombre} (/{$ruta->uri()}) devolvio {$estado}";
@@ -65,19 +72,19 @@ class RouteHealthTest extends TestCase
         $this->actingAs(User::factory()->admin()->create());
 
         $recursos = [
-            'alumnos'     => \App\Models\Alumno::factory()->create()->id_alumno,
-            'matriculas'  => \App\Models\Matricula::factory()->create()->id_matricula,
-            'cajas'       => \App\Models\Caja::factory()->create()->id_caja,
-            'niveles'     => \App\Models\Nivel::factory()->create()->id_nivel,
-            'facultades'  => \App\Models\Facultad::factory()->create()->id_facultad,
-            'periodos'    => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'alumnos' => Alumno::factory()->create()->id_alumno,
+            'matriculas' => Matricula::factory()->create()->id_matricula,
+            'cajas' => Caja::factory()->create()->id_caja,
+            'niveles' => Nivel::factory()->create()->id_nivel,
+            'facultades' => Facultad::factory()->create()->id_facultad,
+            'periodos' => PeriodoAcademico::factory()->create()->id_periodo,
         ];
 
         $fallas = [];
 
         foreach ($recursos as $recurso => $id) {
             foreach (["{$recurso}/{$id}", "{$recurso}/{$id}/edit"] as $uri) {
-                $estado = $this->httpStatus('GET', '/' . $uri);
+                $estado = $this->httpStatus('GET', '/'.$uri);
 
                 if ($estado >= 500) {
                     $fallas[] = "/{$uri} devolvio {$estado}";
@@ -107,14 +114,14 @@ class RouteHealthTest extends TestCase
     {
         $this->actingAs(User::factory()->admin()->create());
 
-        $pago = \App\Models\Pago::create([
-            'codigo'         => 'PAG-SMOKE',
-            'id_matricula'   => \App\Models\Matricula::factory()->create()->id_matricula,
-            'id_caja'        => \App\Models\Caja::factory()->create()->id_caja,
-            'fecha_pago'     => now(),
-            'metodo_pago'    => 'EFECTIVO',
-            'monto_total'    => 10,
-            'estado'         => 'CONFIRMADO',
+        $pago = Pago::create([
+            'codigo' => 'PAG-SMOKE',
+            'id_matricula' => Matricula::factory()->create()->id_matricula,
+            'id_caja' => Caja::factory()->create()->id_caja,
+            'fecha_pago' => now(),
+            'metodo_pago' => 'EFECTIVO',
+            'monto_total' => 10,
+            'estado' => 'CONFIRMADO',
             'registrado_por' => auth()->id(),
         ]);
 

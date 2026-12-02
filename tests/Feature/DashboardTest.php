@@ -2,18 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Models\Alumno;
+use App\Models\Caja;
+use App\Models\CategoriaGasto;
+use App\Models\ConceptoCobro;
+use App\Models\CuentaPorCobrar;
+use App\Models\Gasto;
+use App\Models\Matricula;
+use App\Models\MovimientoCaja;
+use App\Models\Pago;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\User;
-use App\Models\Alumno;
-use App\Models\Matricula;
-use App\Models\Pago;
-use App\Models\Gasto;
-use App\Models\Caja;
-use App\Models\CuentaPorCobrar;
-use App\Models\ConceptoCobro;
-use App\Models\MovimientoCaja;
-use Illuminate\Support\Facades\Hash;
 
 class DashboardTest extends TestCase
 {
@@ -52,7 +52,7 @@ class DashboardTest extends TestCase
         ]);
         Gasto::create([
             'codigo' => 'GAS-DASH-001',
-            'id_categoria_gasto' => \App\Models\CategoriaGasto::factory()->create()->id_categoria_gasto,
+            'id_categoria_gasto' => CategoriaGasto::factory()->create()->id_categoria_gasto,
             'id_caja' => Caja::factory()->create()->id_caja,
             'fecha_gasto' => now(),
             'concepto' => 'Test',

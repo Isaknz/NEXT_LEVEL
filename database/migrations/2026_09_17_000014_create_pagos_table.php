@@ -33,21 +33,21 @@ return new class extends Migration
             $table->index(['estado', 'fecha_pago', 'id_caja'], 'idx_pagos_reporte');
 
             $table->foreign('id_matricula', 'fk_pagos_matricula')
-                  ->references('id_matricula')
-                  ->on('matriculas')
-                  ->onUpdate('cascade');
+                ->references('id_matricula')
+                ->on('matriculas')
+                ->onUpdate('cascade');
             $table->foreign('id_caja', 'fk_pagos_caja')
-                  ->references('id_caja')
-                  ->on('cajas')
-                  ->onUpdate('cascade');
+                ->references('id_caja')
+                ->on('cajas')
+                ->onUpdate('cascade');
             $table->foreign('registrado_por', 'fk_pagos_registrado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
             $table->foreign('anulado_por', 'fk_pagos_anulado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
         });
     }
 

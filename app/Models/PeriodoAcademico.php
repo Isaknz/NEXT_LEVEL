@@ -10,6 +10,7 @@ class PeriodoAcademico extends Model
     use HasFactory;
 
     protected $table = 'periodos_academicos';
+
     protected $primaryKey = 'id_periodo';
 
     protected $fillable = [

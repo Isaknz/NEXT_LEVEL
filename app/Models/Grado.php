@@ -10,6 +10,7 @@ class Grado extends Model
     use HasFactory;
 
     protected $table = 'grados';
+
     protected $primaryKey = 'id_grado';
 
     protected $fillable = [

@@ -2,11 +2,20 @@
 
 namespace Tests\Feature;
 
+use App\Models\Alumno;
+use App\Models\Caja;
+use App\Models\CicloAcademia;
+use App\Models\ConceptoCobro;
+use App\Models\CuentaPorCobrar;
+use App\Models\Facultad;
+use App\Models\Grado;
+use App\Models\Matricula;
+use App\Models\Nivel;
+use App\Models\Pago;
+use App\Models\PeriodoAcademico;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\Matricula;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class MatriculaTest extends TestCase
 {
@@ -22,15 +31,15 @@ class MatriculaTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $nivel = \App\Models\Nivel::factory()->create();
+        $nivel = Nivel::factory()->create();
 
         $response = $this->post('/matriculas', [
             'codigo' => 'MAT-TEST-001',
-            'id_alumno' => \App\Models\Alumno::factory()->create()->id_alumno,
-            'id_periodo' => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'id_alumno' => Alumno::factory()->create()->id_alumno,
+            'id_periodo' => PeriodoAcademico::factory()->create()->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ESCOLAR',
-            'id_grado' => \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
+            'id_grado' => Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
             'fecha_matricula' => now()->format('Y-m-d'),
             'tipo_matricula' => 'NUEVO',
             'estado' => 'ACTIVA',
@@ -44,15 +53,15 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $nivel = \App\Models\Nivel::factory()->create();
+        $nivel = Nivel::factory()->create();
 
         $response = $this->post('/matriculas', [
             'codigo' => 'MAT-PAGO-INICIAL',
-            'id_alumno' => \App\Models\Alumno::factory()->create()->id_alumno,
-            'id_periodo' => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'id_alumno' => Alumno::factory()->create()->id_alumno,
+            'id_periodo' => PeriodoAcademico::factory()->create()->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ESCOLAR',
-            'id_grado' => \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
+            'id_grado' => Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
             'fecha_matricula' => now()->format('Y-m-d'),
             'tipo_matricula' => 'NUEVO',
             'estado' => 'ACTIVA',
@@ -63,24 +72,24 @@ class MatriculaTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('matriculas', ['codigo' => 'MAT-PAGO-INICIAL']);
-        $this->assertSame(0, \App\Models\Pago::count());
+        $this->assertSame(0, Pago::count());
     }
 
     public function test_crea_al_alumno_y_la_matricula_en_una_sola_transaccion(): void
     {
         $this->actingAs(User::factory()->create());
 
-        $nivel = \App\Models\Nivel::factory()->create();
+        $nivel = Nivel::factory()->create();
 
         $response = $this->post('/matriculas', [
             'codigo' => 'MAT-ALUMNO-NUEVO',
             'alumno_nombres' => 'Ana',
             'alumno_apellidos' => 'Pérez',
             'alumno_dni' => '87654321',
-            'id_periodo' => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'id_periodo' => PeriodoAcademico::factory()->create()->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ESCOLAR',
-            'id_grado' => \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
+            'id_grado' => Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
             'fecha_matricula' => now()->format('Y-m-d'),
             'tipo_matricula' => 'NUEVO',
             'estado' => 'ACTIVA',
@@ -88,8 +97,8 @@ class MatriculaTest extends TestCase
 
         $response->assertSessionHasNoErrors();
 
-        $alumno = \App\Models\Alumno::where('dni', '87654321')->firstOrFail();
-        $matricula = \App\Models\Matricula::where('codigo', 'MAT-ALUMNO-NUEVO')->firstOrFail();
+        $alumno = Alumno::where('dni', '87654321')->firstOrFail();
+        $matricula = Matricula::where('codigo', 'MAT-ALUMNO-NUEVO')->firstOrFail();
 
         $this->assertSame($alumno->id_alumno, $matricula->id_alumno);
     }
@@ -99,17 +108,17 @@ class MatriculaTest extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user);
 
-        $nivel = \App\Models\Nivel::factory()->create();
-        $nivelAcademia = \App\Models\Nivel::factory()->create(['codigo' => 'ACA']);
-        $periodo = \App\Models\PeriodoAcademico::factory()->create();
-        $gradoEscolar = \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
-        $gradoAcademia = \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
+        $nivel = Nivel::factory()->create();
+        $nivelAcademia = Nivel::factory()->create(['codigo' => 'ACA']);
+        $periodo = PeriodoAcademico::factory()->create();
+        $gradoEscolar = Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
+        $gradoAcademia = Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
 
-        $alumno = \App\Models\Alumno::factory()->create();
+        $alumno = Alumno::factory()->create();
 
         // El ciclo debe pertenecer al mismo periodo que la matricula: la FK
         // fk_matriculas_ciclo_periodo es compuesta (id_ciclo, id_periodo).
-        $ciclo = \App\Models\CicloAcademia::factory()->create([
+        $ciclo = CicloAcademia::factory()->create([
             'id_periodo' => $periodo->id_periodo,
         ]);
 
@@ -125,7 +134,7 @@ class MatriculaTest extends TestCase
             'estado' => 'ACTIVA',
         ]);
 
-        $alumnoAcademia = \App\Models\Alumno::factory()->create(['modalidad' => 'ACADEMIA']);
+        $alumnoAcademia = Alumno::factory()->create(['modalidad' => 'ACADEMIA']);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-ACA-001',
@@ -142,24 +151,24 @@ class MatriculaTest extends TestCase
 
         $this->assertDatabaseHas('matriculas', ['codigo' => 'MAT-ESC-001']);
         $this->assertDatabaseHas('matriculas', ['codigo' => 'MAT-ACA-001']);
-        $this->assertCount(1, \App\Models\Matricula::where('id_alumno', $alumno->id_alumno)->get());
-        $this->assertCount(1, \App\Models\Matricula::where('id_alumno', $alumnoAcademia->id_alumno)->get());
+        $this->assertCount(1, Matricula::where('id_alumno', $alumno->id_alumno)->get());
+        $this->assertCount(1, Matricula::where('id_alumno', $alumnoAcademia->id_alumno)->get());
     }
 
     public function test_rechaza_un_ciclo_de_otro_periodo_en_vez_de_romper_la_fk(): void
     {
         $this->actingAs(User::factory()->create());
 
-        $nivel = \App\Models\Nivel::factory()->create(['codigo' => 'ACA']);
-        $periodo = \App\Models\PeriodoAcademico::factory()->create();
-        $otroPeriodo = \App\Models\PeriodoAcademico::factory()->create();
-        $cicloDeOtroPeriodo = \App\Models\CicloAcademia::factory()->create([
+        $nivel = Nivel::factory()->create(['codigo' => 'ACA']);
+        $periodo = PeriodoAcademico::factory()->create();
+        $otroPeriodo = PeriodoAcademico::factory()->create();
+        $cicloDeOtroPeriodo = CicloAcademia::factory()->create([
             'id_periodo' => $otroPeriodo->id_periodo,
         ]);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-CICLO-CRUZADO',
-            'id_alumno' => \App\Models\Alumno::factory()->create(['modalidad' => 'ACADEMIA'])->id_alumno,
+            'id_alumno' => Alumno::factory()->create(['modalidad' => 'ACADEMIA'])->id_alumno,
             'id_periodo' => $periodo->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ACADEMIA',
@@ -176,16 +185,16 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $nivel = \App\Models\Nivel::factory()->create();
-        $otroNivel = \App\Models\Nivel::factory()->create();
-        $gradoDeOtroNivel = \App\Models\Grado::factory()->create([
+        $nivel = Nivel::factory()->create();
+        $otroNivel = Nivel::factory()->create();
+        $gradoDeOtroNivel = Grado::factory()->create([
             'id_nivel' => $otroNivel->id_nivel,
         ]);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-GRADO-CRUZADO',
-            'id_alumno' => \App\Models\Alumno::factory()->create()->id_alumno,
-            'id_periodo' => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'id_alumno' => Alumno::factory()->create()->id_alumno,
+            'id_periodo' => PeriodoAcademico::factory()->create()->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ESCOLAR',
             'id_grado' => $gradoDeOtroNivel->id_grado,
@@ -229,17 +238,17 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $nivel = \App\Models\Nivel::factory()->create();
+        $nivel = Nivel::factory()->create();
 
         // PAGADA solo la asigna el sistema al saldar las cuentas por cobrar;
         // aceptarla en el formulario falseaba el estado sin pagos reales.
         $response = $this->post('/matriculas', [
             'codigo' => 'MAT-PAGADA-001',
-            'id_alumno' => \App\Models\Alumno::factory()->create()->id_alumno,
-            'id_periodo' => \App\Models\PeriodoAcademico::factory()->create()->id_periodo,
+            'id_alumno' => Alumno::factory()->create()->id_alumno,
+            'id_periodo' => PeriodoAcademico::factory()->create()->id_periodo,
             'id_nivel' => $nivel->id_nivel,
             'modalidad' => 'ESCOLAR',
-            'id_grado' => \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
+            'id_grado' => Grado::factory()->create(['id_nivel' => $nivel->id_nivel])->id_grado,
             'fecha_matricula' => now()->format('Y-m-d'),
             'tipo_matricula' => 'NUEVO',
             'estado' => 'PAGADA',
@@ -299,12 +308,12 @@ class MatriculaTest extends TestCase
 
         $matricula = Matricula::factory()->create();
 
-        \App\Models\CuentaPorCobrar::factory()->create([
+        CuentaPorCobrar::factory()->create([
             'id_matricula' => $matricula->id_matricula,
         ]);
 
         $this->from(route('matriculas.index'))
-            ->delete('/matriculas/' . $matricula->id_matricula)
+            ->delete('/matriculas/'.$matricula->id_matricula)
             ->assertSessionHas('error');
 
         $this->assertDatabaseHas('matriculas', ['id_matricula' => $matricula->id_matricula]);
@@ -317,10 +326,10 @@ class MatriculaTest extends TestCase
 
         $matricula = Matricula::factory()->create();
 
-        \App\Models\Pago::create([
+        Pago::create([
             'codigo' => 'PAG-DELETE-001',
             'id_matricula' => $matricula->id_matricula,
-            'id_caja' => \App\Models\Caja::factory()->create()->id_caja,
+            'id_caja' => Caja::factory()->create()->id_caja,
             'fecha_pago' => now(),
             'metodo_pago' => 'EFECTIVO',
             'monto_total' => 100,
@@ -328,7 +337,7 @@ class MatriculaTest extends TestCase
             'registrado_por' => $user->id,
         ]);
 
-        $response = $this->delete('/matriculas/' . $matricula->id_matricula);
+        $response = $this->delete('/matriculas/'.$matricula->id_matricula);
 
         $response->assertSessionHas('error');
         $this->assertDatabaseHas('matriculas', ['id_matricula' => $matricula->id_matricula]);
@@ -338,13 +347,13 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $nivelEscolar = \App\Models\Nivel::factory()->create(['codigo' => 'PRI']);
-        $periodo = \App\Models\PeriodoAcademico::factory()->create();
-        $ciclo = \App\Models\CicloAcademia::factory()->create(['id_periodo' => $periodo->id_periodo]);
+        $nivelEscolar = Nivel::factory()->create(['codigo' => 'PRI']);
+        $periodo = PeriodoAcademico::factory()->create();
+        $ciclo = CicloAcademia::factory()->create(['id_periodo' => $periodo->id_periodo]);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-NIVEL-MAL',
-            'id_alumno' => \App\Models\Alumno::factory()->create(['modalidad' => 'ACADEMIA'])->id_alumno,
+            'id_alumno' => Alumno::factory()->create(['modalidad' => 'ACADEMIA'])->id_alumno,
             'id_periodo' => $periodo->id_periodo,
             'id_nivel' => $nivelEscolar->id_nivel,
             'modalidad' => 'ACADEMIA',
@@ -361,13 +370,13 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $nivelAcademia = \App\Models\Nivel::factory()->create(['codigo' => 'ACA']);
-        $periodo = \App\Models\PeriodoAcademico::factory()->create();
-        $grado = \App\Models\Grado::factory()->create(['id_nivel' => $nivelAcademia->id_nivel]);
+        $nivelAcademia = Nivel::factory()->create(['codigo' => 'ACA']);
+        $periodo = PeriodoAcademico::factory()->create();
+        $grado = Grado::factory()->create(['id_nivel' => $nivelAcademia->id_nivel]);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-NIVEL-ACA-ESCOLAR',
-            'id_alumno' => \App\Models\Alumno::factory()->create(['modalidad' => 'ESCOLAR'])->id_alumno,
+            'id_alumno' => Alumno::factory()->create(['modalidad' => 'ESCOLAR'])->id_alumno,
             'id_periodo' => $periodo->id_periodo,
             'id_nivel' => $nivelAcademia->id_nivel,
             'modalidad' => 'ESCOLAR',
@@ -384,27 +393,27 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $periodo = \App\Models\PeriodoAcademico::factory()->create([
+        $periodo = PeriodoAcademico::factory()->create([
             'fecha_inicio' => '2026-03-01',
             'fecha_fin' => '2026-05-31',
         ]);
-        $nivel = \App\Models\Nivel::factory()->create();
-        $grado = \App\Models\Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
+        $nivel = Nivel::factory()->create();
+        $grado = Grado::factory()->create(['id_nivel' => $nivel->id_nivel]);
 
-        $matriculaConcepto = \App\Models\ConceptoCobro::create([
+        $matriculaConcepto = ConceptoCobro::create([
             'codigo' => 'MATRICULA', 'nombre' => 'Matricula', 'tipo' => 'MATRICULA',
             'modalidad_aplicable' => 'AMBOS', 'monto_referencial' => 500, 'estado' => 'ACTIVO',
         ]);
-        $mensualidad = \App\Models\ConceptoCobro::create([
+        $mensualidad = ConceptoCobro::create([
             'codigo' => 'MENSUALIDAD', 'nombre' => 'Mensualidad', 'tipo' => 'MENSUALIDAD',
             'modalidad_aplicable' => 'ESCOLAR', 'monto_referencial' => 350, 'estado' => 'ACTIVO',
         ]);
-        $cicloConcepto = \App\Models\ConceptoCobro::create([
+        $cicloConcepto = ConceptoCobro::create([
             'codigo' => 'PENSION_CICLO', 'nombre' => 'Pension ciclo', 'tipo' => 'CICLO',
             'modalidad_aplicable' => 'ACADEMIA', 'monto_referencial' => 1500, 'estado' => 'ACTIVO',
         ]);
 
-        $alumno = \App\Models\Alumno::factory()->create(['modalidad' => 'ESCOLAR']);
+        $alumno = Alumno::factory()->create(['modalidad' => 'ESCOLAR']);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-CXC-001',
@@ -418,9 +427,9 @@ class MatriculaTest extends TestCase
             'estado' => 'ACTIVA',
         ])->assertRedirect();
 
-        $matricula = \App\Models\Matricula::where('codigo', 'MAT-CXC-001')->firstOrFail();
+        $matricula = Matricula::where('codigo', 'MAT-CXC-001')->firstOrFail();
 
-        $this->assertSame(4, \App\Models\CuentaPorCobrar::where('id_matricula', $matricula->id_matricula)->count());
+        $this->assertSame(4, CuentaPorCobrar::where('id_matricula', $matricula->id_matricula)->count());
         $this->assertDatabaseHas('cuentas_por_cobrar', [
             'id_matricula' => $matricula->id_matricula,
             'id_concepto' => $matriculaConcepto->id_concepto,
@@ -447,25 +456,25 @@ class MatriculaTest extends TestCase
     {
         $this->actingAs(User::factory()->create());
 
-        $periodo = \App\Models\PeriodoAcademico::factory()->create();
-        $nivelAcademia = \App\Models\Nivel::factory()->create(['codigo' => 'ACA']);
-        $facultad = \App\Models\Facultad::factory()->create();
-        $ciclo = \App\Models\CicloAcademia::factory()->create([
+        $periodo = PeriodoAcademico::factory()->create();
+        $nivelAcademia = Nivel::factory()->create(['codigo' => 'ACA']);
+        $facultad = Facultad::factory()->create();
+        $ciclo = CicloAcademia::factory()->create([
             'id_periodo' => $periodo->id_periodo,
             'id_facultad' => $facultad->id_facultad,
             'monto_referencial' => 1800,
         ]);
 
-        \App\Models\ConceptoCobro::create([
+        ConceptoCobro::create([
             'codigo' => 'MATRICULA', 'nombre' => 'Matricula', 'tipo' => 'MATRICULA',
             'modalidad_aplicable' => 'AMBOS', 'monto_referencial' => 500, 'estado' => 'ACTIVO',
         ]);
-        \App\Models\ConceptoCobro::create([
+        ConceptoCobro::create([
             'codigo' => 'PENSION_CICLO', 'nombre' => 'Pension ciclo', 'tipo' => 'CICLO',
             'modalidad_aplicable' => 'ACADEMIA', 'monto_referencial' => 1500, 'estado' => 'ACTIVO',
         ]);
 
-        $alumno = \App\Models\Alumno::factory()->create(['modalidad' => 'ACADEMIA']);
+        $alumno = Alumno::factory()->create(['modalidad' => 'ACADEMIA']);
 
         $this->post('/matriculas', [
             'codigo' => 'MAT-CXC-ACA',
@@ -479,9 +488,9 @@ class MatriculaTest extends TestCase
             'estado' => 'ACTIVA',
         ])->assertRedirect();
 
-        $matricula = \App\Models\Matricula::where('codigo', 'MAT-CXC-ACA')->firstOrFail();
+        $matricula = Matricula::where('codigo', 'MAT-CXC-ACA')->firstOrFail();
 
-        $this->assertSame(2, \App\Models\CuentaPorCobrar::where('id_matricula', $matricula->id_matricula)->count());
+        $this->assertSame(2, CuentaPorCobrar::where('id_matricula', $matricula->id_matricula)->count());
         $this->assertDatabaseHas('cuentas_por_cobrar', [
             'id_matricula' => $matricula->id_matricula,
             'referencia' => 'AUTO-CICLO',

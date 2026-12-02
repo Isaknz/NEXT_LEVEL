@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -16,9 +16,9 @@ return new class extends Migration
 
             Schema::table('matriculas', function (Blueprint $table) {
                 $table->foreign('id_grado', 'fk_matriculas_grado_nivel')
-                      ->references('id_grado')
-                      ->on('grados')
-                      ->onUpdate('cascade');
+                    ->references('id_grado')
+                    ->on('grados')
+                    ->onUpdate('cascade');
             });
         }
     }
@@ -34,8 +34,8 @@ return new class extends Migration
 
             Schema::table('matriculas', function (Blueprint $table) {
                 $table->foreign(['id_grado', 'id_nivel'], 'fk_matriculas_grado_nivel')
-                      ->references(['id_grado', 'id_nivel'])
-                      ->on('grados');
+                    ->references(['id_grado', 'id_nivel'])
+                    ->on('grados');
             });
         }
     }

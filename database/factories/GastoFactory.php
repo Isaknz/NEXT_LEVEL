@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Caja;
 use App\Models\CategoriaGasto;
 use App\Models\Gasto;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -15,7 +16,7 @@ class GastoFactory extends Factory
     public function definition(): array
     {
         return [
-            'codigo' => 'GAS-' . fake()->unique()->numerify('######'),
+            'codigo' => 'GAS-'.fake()->unique()->numerify('######'),
             'id_categoria_gasto' => CategoriaGasto::factory(),
             'id_caja' => Caja::factory(),
             'fecha_gasto' => fake()->dateTimeBetween('-6 months', 'now'),
@@ -27,7 +28,7 @@ class GastoFactory extends Factory
             'serie_comprobante' => 'B001',
             'numero_comprobante' => fake()->unique()->numerify('#####'),
             'estado' => 'REGISTRADO',
-            'registrado_por' => \App\Models\User::factory(),
+            'registrado_por' => User::factory(),
         ];
     }
 
@@ -35,7 +36,7 @@ class GastoFactory extends Factory
     {
         return $this->state(fn () => [
             'estado' => 'ANULADO',
-            'anulado_por' => \App\Models\User::factory(),
+            'anulado_por' => User::factory(),
             'anulado_at' => now(),
             'motivo_anulacion' => fake()->sentence(),
         ]);

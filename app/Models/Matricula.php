@@ -12,6 +12,7 @@ class Matricula extends Model
     use HasFactory;
 
     protected $table = 'matriculas';
+
     protected $primaryKey = 'id_matricula';
 
     protected $fillable = [
@@ -84,11 +85,11 @@ class Matricula extends Model
     public function getTotalDeudaAttribute()
     {
         return $this->cuentasPorCobrar()
-                    ->whereIn('estado', ['PENDIENTE', 'PARCIAL'])
-                    ->get()
-                    ->sum(function($cuenta) {
-                        return $cuenta->monto_pendiente;
-                    });
+            ->whereIn('estado', ['PENDIENTE', 'PARCIAL'])
+            ->get()
+            ->sum(function ($cuenta) {
+                return $cuenta->monto_pendiente;
+            });
     }
 
     public function scopeFiltrar(Builder $query, Request $request): Builder
@@ -102,11 +103,11 @@ class Matricula extends Model
                 $q->where(function ($inner) use ($request) {
                     $b = $request->busqueda;
                     $inner->where('codigo', 'LIKE', "%{$b}%")
-                          ->orWhereHas('alumno', function ($sub) use ($b) {
-                              $sub->where('nombres', 'LIKE', "%{$b}%")
-                                  ->orWhere('apellidos', 'LIKE', "%{$b}%")
-                                  ->orWhere('dni', 'LIKE', "%{$b}%");
-                          });
+                        ->orWhereHas('alumno', function ($sub) use ($b) {
+                            $sub->where('nombres', 'LIKE', "%{$b}%")
+                                ->orWhere('apellidos', 'LIKE', "%{$b}%")
+                                ->orWhere('dni', 'LIKE', "%{$b}%");
+                        });
                 });
             });
     }

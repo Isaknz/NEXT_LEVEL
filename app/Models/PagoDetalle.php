@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PagoDetalle extends Model
 {
     protected $table = 'pago_detalles';
+
     protected $primaryKey = 'id_pago_detalle';
 
     public $timestamps = false;

@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class CicloAcademia extends Model
 {
     use HasFactory;
+
     protected $table = 'ciclos_academia';
+
     protected $primaryKey = 'id_ciclo';
 
     protected $fillable = [

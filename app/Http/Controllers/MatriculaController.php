@@ -3,13 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\MatriculaRequest;
-use App\Models\Matricula;
 use App\Models\Alumno;
-use App\Models\Nivel;
-use App\Models\Grado;
-use App\Models\PeriodoAcademico;
 use App\Models\CicloAcademia;
+use App\Models\ConceptoCobro;
+use App\Models\CuentaPorCobrar;
+use App\Models\Grado;
+use App\Models\Matricula;
+use App\Models\Nivel;
+use App\Models\PeriodoAcademico;
 use App\Traits\RegistraMovimientos;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -64,14 +67,14 @@ class MatriculaController extends Controller
         // Solo un alumno ya registrado puede chocar con una matrícula existente.
         if (! $esAlumnoNuevo) {
             $existe = Matricula::where('id_alumno', $validated['id_alumno'])
-                              ->where('id_periodo', $validated['id_periodo'])
-                              ->where('modalidad', $validated['modalidad'])
-                              ->whereIn('estado', ['ACTIVA', 'PENDIENTE'])
-                              ->exists();
+                ->where('id_periodo', $validated['id_periodo'])
+                ->where('modalidad', $validated['modalidad'])
+                ->whereIn('estado', ['ACTIVA', 'PENDIENTE'])
+                ->exists();
 
             if ($existe) {
                 return back()->withErrors([
-                    'id_alumno' => 'Este alumno ya tiene una matrícula activa en este periodo.'
+                    'id_alumno' => 'Este alumno ya tiene una matrícula activa en este periodo.',
                 ])->withInput();
             }
         }
@@ -174,12 +177,13 @@ class MatriculaController extends Controller
         );
 
         return redirect()->route('matriculas.index')
-                        ->with('success', '¡Matrícula creada exitosamente!');
+            ->with('success', '¡Matrícula creada exitosamente!');
     }
 
     public function show(Matricula $matricula)
     {
         $matricula->load(['alumno.apoderados', 'periodo', 'nivel', 'grado', 'ciclo.facultad', 'cuentasPorCobrar.concepto', 'pagos']);
+
         return view('matriculas.show', compact('matricula'));
     }
 
@@ -230,7 +234,7 @@ class MatriculaController extends Controller
         );
 
         return redirect()->route('matriculas.index')
-                        ->with('success', '¡Matrícula actualizada exitosamente!');
+            ->with('success', '¡Matrícula actualizada exitosamente!');
     }
 
     public function destroy(Matricula $matricula)
@@ -243,12 +247,12 @@ class MatriculaController extends Controller
         // error 500 en lugar de un mensaje entendible.
         if ($matricula->pagos()->exists()) {
             return redirect()->route('matriculas.index')
-                            ->with('error', 'No se puede eliminar una matrícula que tiene pagos registrados.');
+                ->with('error', 'No se puede eliminar una matrícula que tiene pagos registrados.');
         }
 
         if ($matricula->cuentasPorCobrar()->exists()) {
             return redirect()->route('matriculas.index')
-                            ->with('error', 'No se puede eliminar una matrícula que tiene cuentas por cobrar. Anule primero esas cuentas.');
+                ->with('error', 'No se puede eliminar una matrícula que tiene cuentas por cobrar. Anule primero esas cuentas.');
         }
 
         $codigo = $matricula->codigo;
@@ -268,7 +272,7 @@ class MatriculaController extends Controller
         );
 
         return redirect()->route('matriculas.index')
-                        ->with('success', '¡Matrícula eliminada exitosamente!');
+            ->with('success', '¡Matrícula eliminada exitosamente!');
     }
 
     /**
@@ -281,7 +285,7 @@ class MatriculaController extends Controller
      */
     private function generarCuentasIniciales(Matricula $matricula): void
     {
-        $conceptos = \App\Models\ConceptoCobro::whereIn('codigo', ['MATRICULA', 'MENSUALIDAD', 'PENSION_CICLO'])
+        $conceptos = ConceptoCobro::whereIn('codigo', ['MATRICULA', 'MENSUALIDAD', 'PENSION_CICLO'])
             ->where('estado', 'ACTIVO')
             ->get()
             ->keyBy('codigo');
@@ -295,7 +299,7 @@ class MatriculaController extends Controller
                 return;
             }
 
-            \App\Models\CuentaPorCobrar::create([
+            CuentaPorCobrar::create([
                 'id_matricula' => $matricula->id_matricula,
                 'id_concepto' => $concepto->id_concepto,
                 'referencia' => $referencia,
@@ -329,8 +333,8 @@ class MatriculaController extends Controller
             // Una mensualidad por cada mes del periodo academico.
             $periodo = $matricula->periodo;
             if ($periodo) {
-                $inicio = \Carbon\Carbon::parse($periodo->fecha_inicio)->startOfMonth();
-                $fin = \Carbon\Carbon::parse($periodo->fecha_fin)->startOfMonth();
+                $inicio = Carbon::parse($periodo->fecha_inicio)->startOfMonth();
+                $fin = Carbon::parse($periodo->fecha_fin)->startOfMonth();
                 $mes = $inicio->copy();
                 $n = 0;
                 $concepto = $conceptos->get('MENSUALIDAD');
@@ -346,4 +350,3 @@ class MatriculaController extends Controller
         }
     }
 }
-

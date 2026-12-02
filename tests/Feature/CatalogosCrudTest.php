@@ -6,7 +6,9 @@ use App\Models\Alumno;
 use App\Models\CategoriaGasto;
 use App\Models\CicloAcademia;
 use App\Models\ConceptoCobro;
+use App\Models\CuentaPorCobrar;
 use App\Models\Facultad;
+use App\Models\Gasto;
 use App\Models\Grado;
 use App\Models\Matricula;
 use App\Models\Nivel;
@@ -387,7 +389,7 @@ class CatalogosCrudTest extends TestCase
     {
         $this->admin();
         $concepto = ConceptoCobro::factory()->create();
-        \App\Models\CuentaPorCobrar::factory()->create(['id_concepto' => $concepto->id_concepto]);
+        CuentaPorCobrar::factory()->create(['id_concepto' => $concepto->id_concepto]);
 
         $this->from(route('conceptos.index'))
             ->delete(route('conceptos.destroy', $concepto))
@@ -457,7 +459,7 @@ class CatalogosCrudTest extends TestCase
     {
         $this->admin();
         $categoria = CategoriaGasto::factory()->create();
-        \App\Models\Gasto::factory()->create(['id_categoria_gasto' => $categoria->id_categoria_gasto]);
+        Gasto::factory()->create(['id_categoria_gasto' => $categoria->id_categoria_gasto]);
 
         $this->from(route('categorias.index'))
             ->delete(route('categorias.destroy', $categoria))

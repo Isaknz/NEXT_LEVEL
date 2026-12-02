@@ -13,7 +13,7 @@ class NivelFactory extends Factory
     public function definition(): array
     {
         return [
-            'codigo' => 'N-' . fake()->unique()->lexify('???'),
+            'codigo' => 'N-'.fake()->unique()->lexify('???'),
             'nombre' => fake()->unique()->randomElement(['PRIMARIA', 'SECUNDARIA', 'ACADEMIA']),
             'estado' => 'ACTIVO',
         ];

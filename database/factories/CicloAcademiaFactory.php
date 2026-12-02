@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\CicloAcademia;
-use App\Models\PeriodoAcademico;
 use App\Models\Facultad;
+use App\Models\PeriodoAcademico;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

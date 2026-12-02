@@ -23,13 +23,13 @@ return new class extends Migration
             $table->index('id_cuenta', 'idx_pago_detalles_cuenta');
 
             $table->foreign('id_pago', 'fk_pago_detalles_pago')
-                  ->references('id_pago')
-                  ->on('pagos')
-                  ->onUpdate('cascade');
+                ->references('id_pago')
+                ->on('pagos')
+                ->onUpdate('cascade');
             $table->foreign('id_cuenta', 'fk_pago_detalles_cuenta')
-                  ->references('id_cuenta')
-                  ->on('cuentas_por_cobrar')
-                  ->onUpdate('cascade');
+                ->references('id_cuenta')
+                ->on('cuentas_por_cobrar')
+                ->onUpdate('cascade');
         });
     }
 

@@ -25,7 +25,7 @@ class UsuariosSemillaTest extends TestCase
 
     public function test_se_crean_las_cuentas_solicitadas(): void
     {
-        $admin = User::where('email', 'admin@nextlevel.edu.pe')->first();
+        $admin = User::where('email', 'isaaperezas@gmail.com')->first();
         $gerente = User::where('email', 'gerente@nextlevel.edu.pe')->first();
         $secretaria = User::where('email', 'secretaria@nextlevel.edu.pe')->first();
         $cajero = User::where('email', 'cajero@nextlevel.edu.pe')->first();

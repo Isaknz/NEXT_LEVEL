@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\DebeCambiarClave;
+use App\Http\Middleware\RolePermissionMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\TrustProxies;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -14,12 +18,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // No usamos proxy inverso, así que TrustProxies no aporta nada.
         // Si algún día despliegas detrás de Nginx/Cloudflare, elimina esta
         // línea y configura los proxies confiables con $middleware->trustProxies(...).
-        $middleware->remove(\Illuminate\Http\Middleware\TrustProxies::class);
+        $middleware->remove(TrustProxies::class);
 
         $middleware->alias([
-            'check.role' => \App\Http\Middleware\CheckRole::class,
-            'role.permission' => \App\Http\Middleware\RolePermissionMiddleware::class,
-            'clave.temporal' => \App\Http\Middleware\DebeCambiarClave::class,
+            'check.role' => CheckRole::class,
+            'role.permission' => RolePermissionMiddleware::class,
+            'clave.temporal' => DebeCambiarClave::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

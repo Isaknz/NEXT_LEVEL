@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Ingreso extends Model
 {
     protected $table = 'ingresos';
+
     protected $primaryKey = 'id_ingreso';
 
     protected $fillable = [

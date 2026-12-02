@@ -25,9 +25,9 @@ return new class extends Migration
             $table->unique(['id_nivel', 'orden'], 'uq_grados_nivel_orden');
 
             $table->foreign('id_nivel', 'fk_grados_nivel')
-                  ->references('id_nivel')
-                  ->on('niveles')
-                  ->onUpdate('cascade');
+                ->references('id_nivel')
+                ->on('niveles')
+                ->onUpdate('cascade');
         });
     }
 

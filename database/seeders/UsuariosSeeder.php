@@ -27,7 +27,7 @@ class UsuariosSeeder extends Seeder
      */
     private const CUENTAS = [
         [
-            'email' => 'admin@nextlevel.edu.pe',
+            'email' => 'isaaperezas@gmail.com',
             'nombre' => 'Administrador',
             'password' => 'senati2026',
             'role' => 'admin',

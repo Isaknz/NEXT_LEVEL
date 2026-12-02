@@ -81,7 +81,7 @@ class CuentaPorCobrarController extends Controller
 
         $cuenta = DB::transaction(fn () => CuentaPorCobrar::create($datos));
 
-        $this->registrarMovimiento('CREAR', 'cuentas_por_cobrar', 'Cuenta', $cuenta->id_cuenta, "Cuenta por cobrar creada: {$cuenta->referencia} por " . number_format((float) $cuenta->monto_total, 2), null, $cuenta->only(['id_matricula', 'id_concepto', 'referencia', 'monto_original', 'descuento', 'recargo']));
+        $this->registrarMovimiento('CREAR', 'cuentas_por_cobrar', 'Cuenta', $cuenta->id_cuenta, "Cuenta por cobrar creada: {$cuenta->referencia} por ".number_format((float) $cuenta->monto_total, 2), null, $cuenta->only(['id_matricula', 'id_concepto', 'referencia', 'monto_original', 'descuento', 'recargo']));
 
         return redirect()->route('cuentas-por-cobrar.index')->with('success', 'Cuenta por cobrar creada correctamente.');
     }

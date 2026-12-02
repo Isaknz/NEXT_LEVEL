@@ -3,15 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Exports\ReportesExport;
-use App\Traits\RegistraMovimientos;
 use App\Models\CuentaPorCobrar;
 use App\Models\Pago;
 use App\Models\PeriodoAcademico;
-use Excel;
+use App\Traits\RegistraMovimientos;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
-use PDF;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReporteController extends Controller
 {
@@ -159,7 +159,7 @@ class ReporteController extends Controller
             'Exportó el reporte de pagos en formato pdf'
         );
 
-        $pdf = PDF::loadView('reportes.pdf', compact('reportes'));
+        $pdf = Pdf::loadView('reportes.pdf', compact('reportes'));
 
         return $pdf->download('reportes-'.now()->format('Y-m-d').'.pdf');
     }

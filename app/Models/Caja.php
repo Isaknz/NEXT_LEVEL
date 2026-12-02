@@ -10,6 +10,7 @@ class Caja extends Model
     use HasFactory;
 
     protected $table = 'cajas';
+
     protected $primaryKey = 'id_caja';
 
     protected $fillable = [

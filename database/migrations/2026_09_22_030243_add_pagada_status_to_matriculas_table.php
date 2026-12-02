@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -40,29 +40,29 @@ return new class extends Migration
                 $table->index('id_ciclo', 'idx_matriculas_ciclo');
 
                 $table->foreign('id_alumno', 'fk_matriculas_alumno')
-                      ->references('id_alumno')
-                      ->on('alumnos')
-                      ->onUpdate('cascade');
+                    ->references('id_alumno')
+                    ->on('alumnos')
+                    ->onUpdate('cascade');
                 $table->foreign('id_periodo', 'fk_matriculas_periodo')
-                      ->references('id_periodo')
-                      ->on('periodos_academicos')
-                      ->onUpdate('cascade');
+                    ->references('id_periodo')
+                    ->on('periodos_academicos')
+                    ->onUpdate('cascade');
                 $table->foreign('id_nivel', 'fk_matriculas_nivel')
-                      ->references('id_nivel')
-                      ->on('niveles')
-                      ->onUpdate('cascade');
+                    ->references('id_nivel')
+                    ->on('niveles')
+                    ->onUpdate('cascade');
                 $table->foreign('id_grado', 'fk_matriculas_grado_nivel')
-                      ->references('id_grado')
-                      ->on('grados')
-                      ->onUpdate('cascade');
+                    ->references('id_grado')
+                    ->on('grados')
+                    ->onUpdate('cascade');
                 $table->foreign('registrado_por', 'fk_matriculas_registrado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('updated_by', 'fk_matriculas_updated_by')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
 
             Schema::create('cuentas_por_cobrar', function (Blueprint $table) {
@@ -88,21 +88,21 @@ return new class extends Migration
                 $table->index('id_matricula', 'idx_cxc_matricula');
 
                 $table->foreign('id_matricula', 'fk_cxc_matricula')
-                      ->references('id_matricula')
-                      ->on('matriculas')
-                      ->onUpdate('cascade');
+                    ->references('id_matricula')
+                    ->on('matriculas')
+                    ->onUpdate('cascade');
                 $table->foreign('id_concepto', 'fk_cxc_concepto')
-                      ->references('id_concepto')
-                      ->on('conceptos_cobro')
-                      ->onUpdate('cascade');
+                    ->references('id_concepto')
+                    ->on('conceptos_cobro')
+                    ->onUpdate('cascade');
                 $table->foreign('creado_por', 'fk_cxc_creado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('updated_by', 'fk_cxc_updated_by')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
 
             Schema::create('pagos', function (Blueprint $table) {
@@ -126,21 +126,21 @@ return new class extends Migration
                 $table->index(['estado', 'fecha_pago', 'id_caja'], 'idx_pagos_reporte');
 
                 $table->foreign('id_matricula', 'fk_pagos_matricula')
-                      ->references('id_matricula')
-                      ->on('matriculas')
-                      ->onUpdate('cascade');
+                    ->references('id_matricula')
+                    ->on('matriculas')
+                    ->onUpdate('cascade');
                 $table->foreign('id_caja', 'fk_pagos_caja')
-                      ->references('id_caja')
-                      ->on('cajas')
-                      ->onUpdate('cascade');
+                    ->references('id_caja')
+                    ->on('cajas')
+                    ->onUpdate('cascade');
                 $table->foreign('registrado_por', 'fk_pagos_registrado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('anulado_por', 'fk_pagos_anulado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
         }
     }
@@ -178,29 +178,29 @@ return new class extends Migration
                 $table->index('id_ciclo', 'idx_matriculas_ciclo');
 
                 $table->foreign('id_alumno', 'fk_matriculas_alumno')
-                      ->references('id_alumno')
-                      ->on('alumnos')
-                      ->onUpdate('cascade');
+                    ->references('id_alumno')
+                    ->on('alumnos')
+                    ->onUpdate('cascade');
                 $table->foreign('id_periodo', 'fk_matriculas_periodo')
-                      ->references('id_periodo')
-                      ->on('periodos_academicos')
-                      ->onUpdate('cascade');
+                    ->references('id_periodo')
+                    ->on('periodos_academicos')
+                    ->onUpdate('cascade');
                 $table->foreign('id_nivel', 'fk_matriculas_nivel')
-                      ->references('id_nivel')
-                      ->on('niveles')
-                      ->onUpdate('cascade');
+                    ->references('id_nivel')
+                    ->on('niveles')
+                    ->onUpdate('cascade');
                 $table->foreign('id_grado', 'fk_matriculas_grado_nivel')
-                      ->references('id_grado')
-                      ->on('grados')
-                      ->onUpdate('cascade');
+                    ->references('id_grado')
+                    ->on('grados')
+                    ->onUpdate('cascade');
                 $table->foreign('registrado_por', 'fk_matriculas_registrado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('updated_by', 'fk_matriculas_updated_by')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
 
             Schema::create('cuentas_por_cobrar', function (Blueprint $table) {
@@ -226,21 +226,21 @@ return new class extends Migration
                 $table->index('id_matricula', 'idx_cxc_matricula');
 
                 $table->foreign('id_matricula', 'fk_cxc_matricula')
-                      ->references('id_matricula')
-                      ->on('matriculas')
-                      ->onUpdate('cascade');
+                    ->references('id_matricula')
+                    ->on('matriculas')
+                    ->onUpdate('cascade');
                 $table->foreign('id_concepto', 'fk_cxc_concepto')
-                      ->references('id_concepto')
-                      ->on('conceptos_cobro')
-                      ->onUpdate('cascade');
+                    ->references('id_concepto')
+                    ->on('conceptos_cobro')
+                    ->onUpdate('cascade');
                 $table->foreign('creado_por', 'fk_cxc_creado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('updated_by', 'fk_cxc_updated_by')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
 
             Schema::create('pagos', function (Blueprint $table) {
@@ -264,21 +264,21 @@ return new class extends Migration
                 $table->index(['estado', 'fecha_pago', 'id_caja'], 'idx_pagos_reporte');
 
                 $table->foreign('id_matricula', 'fk_pagos_matricula')
-                      ->references('id_matricula')
-                      ->on('matriculas')
-                      ->onUpdate('cascade');
+                    ->references('id_matricula')
+                    ->on('matriculas')
+                    ->onUpdate('cascade');
                 $table->foreign('id_caja', 'fk_pagos_caja')
-                      ->references('id_caja')
-                      ->on('cajas')
-                      ->onUpdate('cascade');
+                    ->references('id_caja')
+                    ->on('cajas')
+                    ->onUpdate('cascade');
                 $table->foreign('registrado_por', 'fk_pagos_registrado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
                 $table->foreign('anulado_por', 'fk_pagos_anulado_por')
-                      ->references('id')
-                      ->on('users')
-                      ->onUpdate('cascade');
+                    ->references('id')
+                    ->on('users')
+                    ->onUpdate('cascade');
             });
         }
     }

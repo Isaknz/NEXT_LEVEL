@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ComprobantePago extends Model
 {
     protected $table = 'comprobantes_pago';
+
     protected $primaryKey = 'id_comprobante_pago';
 
     protected $fillable = [

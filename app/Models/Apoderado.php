@@ -12,6 +12,7 @@ class Apoderado extends Model
     use SoftDeletes;
 
     protected $table = 'apoderados';
+
     protected $primaryKey = 'id_apoderado';
 
     protected $fillable = [
@@ -28,12 +29,12 @@ class Apoderado extends Model
     public function alumnos()
     {
         return $this->belongsToMany(Alumno::class, 'alumno_apoderado', 'id_apoderado', 'id_alumno')
-                    ->withPivot('parentesco', 'es_principal', 'autorizado_recojo');
+            ->withPivot('parentesco', 'es_principal', 'autorizado_recojo');
     }
 
     public function getNombreCompletoAttribute()
     {
-        return $this->apellidos . ', ' . $this->nombres;
+        return $this->apellidos.', '.$this->nombres;
     }
 
     public function scopeFiltrar(Builder $query, Request $request): Builder
@@ -44,9 +45,9 @@ class Apoderado extends Model
                 $q->where(function ($inner) use ($request) {
                     $b = $request->busqueda;
                     $inner->where('nombres', 'LIKE', "%{$b}%")
-                          ->orWhere('apellidos', 'LIKE', "%{$b}%")
-                          ->orWhere('dni', 'LIKE', "%{$b}%")
-                          ->orWhere('celular', 'LIKE', "%{$b}%");
+                        ->orWhere('apellidos', 'LIKE', "%{$b}%")
+                        ->orWhere('dni', 'LIKE', "%{$b}%")
+                        ->orWhere('celular', 'LIKE', "%{$b}%");
                 });
             });
     }

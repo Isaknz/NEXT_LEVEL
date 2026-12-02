@@ -13,6 +13,7 @@ class Alumno extends Model
     use HasFactory, SoftDeletes;
 
     protected $table = 'alumnos';
+
     protected $primaryKey = 'id_alumno';
 
     protected $fillable = [
@@ -49,7 +50,7 @@ class Alumno extends Model
     public function apoderados()
     {
         return $this->belongsToMany(Apoderado::class, 'alumno_apoderado', 'id_alumno', 'id_apoderado')
-                    ->withPivot('parentesco', 'es_principal', 'autorizado_recojo');
+            ->withPivot('parentesco', 'es_principal', 'autorizado_recojo');
     }
 
     // Para compatibilidad con el campo directo id_apoderado
@@ -65,7 +66,7 @@ class Alumno extends Model
 
     public function getNombreCompletoAttribute()
     {
-        return $this->apellidos . ', ' . $this->nombres;
+        return $this->apellidos.', '.$this->nombres;
     }
 
     public function getEsAcademiaAttribute()
@@ -77,6 +78,7 @@ class Alumno extends Model
     public function getApoderadoPrincipalAttribute()
     {
         $principal = $this->apoderados()->wherePivot('es_principal', 1)->first();
+
         return $principal ?? $this->apoderados()->first();
     }
 
@@ -98,9 +100,9 @@ class Alumno extends Model
                 $q->where(function ($inner) use ($request) {
                     $b = $request->busqueda;
                     $inner->where('nombres', 'LIKE', "%{$b}%")
-                          ->orWhere('apellidos', 'LIKE', "%{$b}%")
-                          ->orWhere('dni', 'LIKE', "%{$b}%")
-                          ->orWhere('codigo', 'LIKE', "%{$b}%");
+                        ->orWhere('apellidos', 'LIKE', "%{$b}%")
+                        ->orWhere('dni', 'LIKE', "%{$b}%")
+                        ->orWhere('codigo', 'LIKE', "%{$b}%");
                 });
             });
     }

@@ -143,7 +143,7 @@
                 <span class="text-3xl font-bold text-green-600">
                     S/. <span id="total-monto">0.00</span>
                 </span>
-                <input type="hidden" name="monto_total" id="monto_total" value="0">
+                <input type="hidden" name="monto_total" id="monto_total" value="0.00">
             </div>
         </div>
 
@@ -232,7 +232,9 @@
 </div>
 
 <script>
+    console.log('[DEBUG PAGO] Script de create.blade.php cargado');
     document.addEventListener('DOMContentLoaded', function() {
+        console.log('[DEBUG PAGO] DOMContentLoaded ejecutado');
         const matriculaSelect = document.getElementById('id_matricula');
         const cuentasContainer = document.getElementById('cuentas-container');
         const cuentasTbody = document.getElementById('cuentas-tbody');
@@ -489,7 +491,36 @@
 
         if (matriculaSelect.value) {
             renderCuentas();
+            actualizarTotal();
         }
+
+        // Validación antes de enviar el formulario
+        document.getElementById('form-pago').addEventListener('submit', function(e) {
+            let montoTotal = parseFloat(montoTotalInput.value) || 0;
+            console.log('[DEBUG PAGO] monto_total inicial:', montoTotalInput.value, '-> parseado:', montoTotal);
+
+            // Si el monto total está vacío o es 0, recalcularlo sumando las cuentas seleccionadas
+            if (montoTotal <= 0) {
+                let sumaCalculada = 0;
+                document.querySelectorAll('.cuenta-checkbox:checked').forEach(function(checkbox) {
+                    const index = checkbox.getAttribute('data-index');
+                    const montoInput = document.getElementById(`monto-cuenta-${index}`);
+                    if (montoInput && !montoInput.disabled) {
+                        sumaCalculada += parseFloat(montoInput.value) || 0;
+                    }
+                });
+                montoTotal = sumaCalculada;
+                montoTotalInput.value = montoTotal.toFixed(2);
+                totalMonto.textContent = montoTotal.toFixed(2);
+                console.log('[DEBUG PAGO] monto_total recalculado:', montoTotal);
+            }
+
+            if (montoTotal <= 0) {
+                e.preventDefault();
+                alert('Por favor, seleccione al menos una cuenta y asigne un monto mayor a 0 antes de registrar el pago.');
+                return false;
+            }
+        });
 
         // Actualizar resumen cuando cambien las cantidades
         setInterval(function() {

@@ -12,11 +12,11 @@ use App\Models\MovimientoCaja;
 use App\Models\Pago;
 use App\Models\PagoDetalle;
 use App\Traits\RegistraMovimientos;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
-use PDF;
 
 class PagoController extends Controller
 {
@@ -84,6 +84,12 @@ class PagoController extends Controller
         $datos = $request->validated();
 
         $sumaDetalles = collect($datos['cuentas'])->sum('monto');
+
+        // Si el cliente no envió monto_total, vino vacío, o es 0,
+        // calcularlo automáticamente desde las cuentas seleccionadas.
+        if (! isset($datos['monto_total']) || $datos['monto_total'] === null || $datos['monto_total'] === '' || $datos['monto_total'] == 0) {
+            $datos['monto_total'] = $sumaDetalles;
+        }
 
         if (abs($sumaDetalles - $datos['monto_total']) > 0.01) {
             throw ValidationException::withMessages([
@@ -270,7 +276,7 @@ class PagoController extends Controller
             "Imprimió el comprobante del pago {$pago->codigo}"
         );
 
-        $pdf = PDF::loadView('pagos.comprobante', compact('pago'));
+        $pdf = Pdf::loadView('pagos.comprobante', compact('pago'));
 
         return $pdf->stream('comprobante-pago-'.$pago->codigo.'.pdf');
     }

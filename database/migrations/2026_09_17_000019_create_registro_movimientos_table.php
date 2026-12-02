@@ -46,9 +46,9 @@ return new class extends Migration
             $table->index(['user_id', 'created_at'], 'idx_auditoria_usuario_fecha');
 
             $table->foreign('user_id', 'fk_auditoria_user')
-                  ->references('id')
-                  ->on('users')
-                  ->onDelete('set null');
+                ->references('id')
+                ->on('users')
+                ->onDelete('set null');
         });
 
         if (DB::connection()->getDriverName() === 'mysql') {

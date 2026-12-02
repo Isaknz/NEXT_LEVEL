@@ -25,13 +25,13 @@ return new class extends Migration
             $table->index('id_apoderado', 'fk_alumno_apoderado_apoderado');
 
             $table->foreign('id_alumno', 'fk_alumno_apoderado_alumno')
-                  ->references('id_alumno')
-                  ->on('alumnos')
-                  ->onUpdate('cascade');
+                ->references('id_alumno')
+                ->on('alumnos')
+                ->onUpdate('cascade');
             $table->foreign('id_apoderado', 'fk_alumno_apoderado_apoderado')
-                  ->references('id_apoderado')
-                  ->on('apoderados')
-                  ->onUpdate('cascade');
+                ->references('id_apoderado')
+                ->on('apoderados')
+                ->onUpdate('cascade');
         });
     }
 

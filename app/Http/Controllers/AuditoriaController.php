@@ -39,7 +39,7 @@ class AuditoriaController extends Controller
 
         // Búsqueda en descripción
         if ($request->has('busqueda') && $request->busqueda != '') {
-            $query->where('descripcion', 'LIKE', '%' . $request->busqueda . '%');
+            $query->where('descripcion', 'LIKE', '%'.$request->busqueda.'%');
         }
 
         $movimientos = $query->orderBy('created_at', 'desc')->paginate(30);
@@ -63,6 +63,7 @@ class AuditoriaController extends Controller
     public function show(RegistroMovimiento $movimiento)
     {
         $movimiento->load('user');
+
         return view('auditoria.show', compact('movimiento'));
     }
 
@@ -75,6 +76,6 @@ class AuditoriaController extends Controller
         $eliminados = RegistroMovimiento::whereDate('created_at', '<', $request->fecha_limite)->delete();
 
         return redirect()->route('auditoria.index')
-                        ->with('success', "Se eliminaron {$eliminados} registros anteriores a {$request->fecha_limite}");
+            ->with('success', "Se eliminaron {$eliminados} registros anteriores a {$request->fecha_limite}");
     }
 }

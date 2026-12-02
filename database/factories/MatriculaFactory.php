@@ -20,7 +20,7 @@ class MatriculaFactory extends Factory
         $nivel = Nivel::factory()->create();
 
         return [
-            'codigo' => 'MAT-' . fake()->unique()->numerify('####'),
+            'codigo' => 'MAT-'.fake()->unique()->numerify('####'),
             'id_alumno' => Alumno::factory(),
             'id_periodo' => PeriodoAcademico::factory(),
             'id_nivel' => $nivel->id_nivel,

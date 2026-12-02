@@ -1,5 +1,7 @@
 <?php
 
+use Enlightn\Enlightn\Analyzers\Security\FilePermissionsAnalyzer;
+
 return [
 
     /*
@@ -18,7 +20,7 @@ return [
     // En Windows no existen permisos POSIX: fileperms() siempre reporta 777 y el
     // chequeo daría falsos positivos. En Linux (producción) sí se ejecuta.
     'exclude_analyzers' => PHP_OS_FAMILY === 'Windows' ? [
-        \Enlightn\Enlightn\Analyzers\Security\FilePermissionsAnalyzer::class,
+        FilePermissionsAnalyzer::class,
     ] : [],
 
     // If you wish to skip running some analyzers in CI mode, list the classes below.

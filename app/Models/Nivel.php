@@ -10,6 +10,7 @@ class Nivel extends Model
     use HasFactory;
 
     protected $table = 'niveles';
+
     protected $primaryKey = 'id_nivel';
 
     protected $fillable = [

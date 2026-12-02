@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasColumn('users', 'password_changed_at')) {
+        if (! Schema::hasColumn('users', 'password_changed_at')) {
             Schema::table('users', function (Blueprint $table) {
                 $table->timestamp('password_changed_at')->nullable()->after('last_login');
             });

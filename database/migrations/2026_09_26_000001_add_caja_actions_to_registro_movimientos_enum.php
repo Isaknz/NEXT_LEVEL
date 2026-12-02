@@ -26,7 +26,7 @@ return new class extends Migration
             return;
         }
 
-        DB::statement('ALTER TABLE registro_movimientos MODIFY accion ENUM(' . self::ENUM_COMPLETO . ') NOT NULL');
+        DB::statement('ALTER TABLE registro_movimientos MODIFY accion ENUM('.self::ENUM_COMPLETO.') NOT NULL');
     }
 
     public function down(): void
@@ -43,10 +43,10 @@ return new class extends Migration
         if ($usos > 0) {
             throw new RuntimeException(
                 "No se puede revertir: existen {$usos} registros de auditoría con acciones de caja. "
-                . 'Elimínalos manualmente si realmente necesitas volver al enum anterior.'
+                .'Elimínalos manualmente si realmente necesitas volver al enum anterior.'
             );
         }
 
-        DB::statement('ALTER TABLE registro_movimientos MODIFY accion ENUM(' . self::ENUM_ANTERIOR . ') NOT NULL');
+        DB::statement('ALTER TABLE registro_movimientos MODIFY accion ENUM('.self::ENUM_ANTERIOR.') NOT NULL');
     }
 };

@@ -2,17 +2,16 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
 use App\Models\Alumno;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use App\Models\Apoderado;
+use App\Models\Caja;
 use App\Models\Grado;
+use App\Models\Matricula;
 use App\Models\Nivel;
 use App\Models\Pago;
-use App\Models\Caja;
-use App\Models\Matricula;
-use App\Models\Apoderado;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class AlumnoTest extends TestCase
 {
@@ -65,7 +64,7 @@ class AlumnoTest extends TestCase
             'id_grado' => $grado->id_grado,
         ]);
 
-        $response = $this->put('/alumnos/' . $alumno->id_alumno, [
+        $response = $this->put('/alumnos/'.$alumno->id_alumno, [
             'codigo' => $alumno->codigo,
             'dni' => '87654321',
             'nombres' => 'Pedro Updated',
@@ -91,7 +90,7 @@ class AlumnoTest extends TestCase
 
         $alumno = Alumno::factory()->create();
 
-        $response = $this->delete('/alumnos/' . $alumno->id_alumno);
+        $response = $this->delete('/alumnos/'.$alumno->id_alumno);
 
         $response->assertRedirect();
         $this->assertSoftDeleted('alumnos', [
@@ -199,7 +198,7 @@ class AlumnoTest extends TestCase
         Matricula::factory()->create(['id_alumno' => $alumno->id_alumno]);
 
         $this->from('/alumnos')
-            ->delete('/alumnos/' . $alumno->id_alumno)
+            ->delete('/alumnos/'.$alumno->id_alumno)
             ->assertSessionHas('error');
 
         $this->assertNotSoftDeleted('alumnos', ['id_alumno' => $alumno->id_alumno]);

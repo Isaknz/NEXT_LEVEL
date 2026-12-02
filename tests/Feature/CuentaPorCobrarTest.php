@@ -3,15 +3,16 @@
 namespace Tests\Feature;
 
 use App\Models\Alumno;
-use App\Models\Matricula;
-use App\Models\PeriodoAcademico;
-use App\Models\Grado;
-use App\Models\Nivel;
-use App\Models\User;
 use App\Models\Caja;
 use App\Models\ConceptoCobro;
 use App\Models\CuentaPorCobrar;
-use App\Models\RegistroMovimiento;
+use App\Models\Grado;
+use App\Models\Matricula;
+use App\Models\Nivel;
+use App\Models\Pago;
+use App\Models\PagoDetalle;
+use App\Models\PeriodoAcademico;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -62,12 +63,12 @@ class CuentaPorCobrarTest extends TestCase
      * Crea un pago confirmado aplicado a la cuenta indicada.
      * No existen factories de Pago ni de PagoDetalle, así que se construyen a mano.
      */
-    private function aplicarPago(CuentaPorCobrar $cuenta, float $monto, User $user): \App\Models\Pago
+    private function aplicarPago(CuentaPorCobrar $cuenta, float $monto, User $user): Pago
     {
         $caja = Caja::factory()->create();
 
-        $pago = \App\Models\Pago::create([
-            'codigo' => 'PAG-' . $cuenta->id_cuenta . '-' . uniqid(),
+        $pago = Pago::create([
+            'codigo' => 'PAG-'.$cuenta->id_cuenta.'-'.uniqid(),
             'id_matricula' => $cuenta->id_matricula,
             'id_caja' => $caja->id_caja,
             'fecha_pago' => now(),
@@ -77,7 +78,7 @@ class CuentaPorCobrarTest extends TestCase
             'registrado_por' => $user->id,
         ]);
 
-        \App\Models\PagoDetalle::create([
+        PagoDetalle::create([
             'id_pago' => $pago->id_pago,
             'id_cuenta' => $cuenta->id_cuenta,
             'monto_aplicado' => $monto,

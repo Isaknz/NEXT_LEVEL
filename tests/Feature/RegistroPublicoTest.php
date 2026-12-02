@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
 /**
@@ -32,7 +33,7 @@ class RegistroPublicoTest extends TestCase
     public function test_la_ruta_de_registro_publico_no_existe(): void
     {
         $this->assertFalse(
-            \Illuminate\Support\Facades\Route::has('register'),
+            Route::has('register'),
             'la ruta register de Breeze no debe existir en un sistema de acceso cerrado'
         );
     }

@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\RegistraMovimientos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
-use App\Models\User;
-use App\Traits\RegistraMovimientos;
 
 class AuthController extends Controller
 {
@@ -30,6 +29,7 @@ class AuthController extends Controller
 
             if ($user->estado === 'inactivo') {
                 Auth::logout();
+
                 return back()->withErrors([
                     'email' => 'Tu cuenta está inactiva. Contacta al administrador.',
                 ]);
@@ -80,13 +80,14 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
         $user = auth()->user();
-        if (!Hash::check($request->password_current, $user->password)) {
+        if (! Hash::check($request->password_current, $user->password)) {
             return back()->withErrors(['password_current' => 'La contraseña actual es incorrecta.']);
         }
         $user->update([
             'password' => Hash::make($request->password),
             'password_changed_at' => now(),
         ]);
+
         return back()->with('status', 'Contraseña actualizada');
     }
 
@@ -108,6 +109,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }

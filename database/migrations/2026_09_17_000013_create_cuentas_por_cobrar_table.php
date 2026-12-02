@@ -35,21 +35,21 @@ return new class extends Migration
             $table->index('id_matricula', 'idx_cxc_matricula');
 
             $table->foreign('id_matricula', 'fk_cxc_matricula')
-                  ->references('id_matricula')
-                  ->on('matriculas')
-                  ->onUpdate('cascade');
+                ->references('id_matricula')
+                ->on('matriculas')
+                ->onUpdate('cascade');
             $table->foreign('id_concepto', 'fk_cxc_concepto')
-                  ->references('id_concepto')
-                  ->on('conceptos_cobro')
-                  ->onUpdate('cascade');
+                ->references('id_concepto')
+                ->on('conceptos_cobro')
+                ->onUpdate('cascade');
             $table->foreign('creado_por', 'fk_cxc_creado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
             $table->foreign('updated_by', 'fk_cxc_updated_by')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
         });
     }
 

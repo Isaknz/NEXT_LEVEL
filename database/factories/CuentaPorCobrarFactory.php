@@ -18,7 +18,7 @@ class CuentaPorCobrarFactory extends Factory
         return [
             'id_matricula' => Matricula::factory(),
             'id_concepto' => ConceptoCobro::factory(),
-            'referencia' => 'REF-' . fake()->unique()->numerify('#####'),
+            'referencia' => 'REF-'.fake()->unique()->numerify('#####'),
             'descripcion' => fake()->optional()->sentence(6),
             'fecha_emision' => now()->format('Y-m-d'),
             'fecha_vencimiento' => now()->addMonth()->format('Y-m-d'),

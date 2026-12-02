@@ -120,7 +120,7 @@ class Permisos
         }
 
         foreach (self::MODULOS_SECRETARIA as $modulo) {
-            if (str_starts_with($routeName, $modulo . '.')) {
+            if (str_starts_with($routeName, $modulo.'.')) {
                 return true;
             }
         }

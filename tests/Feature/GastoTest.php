@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Caja;
 use App\Models\CategoriaGasto;
 use App\Models\Gasto;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,7 +15,7 @@ class GastoTest extends TestCase
 
     private function registrarUsuario()
     {
-        $user = \App\Models\User::factory()->create(['role' => 'admin']);
+        $user = User::factory()->create(['role' => 'admin']);
         $this->actingAs($user);
 
         return $user;
@@ -82,7 +83,7 @@ class GastoTest extends TestCase
 
         $gasto = Gasto::where('codigo', 'GAS-ANULAR-001')->firstOrFail();
 
-        $response = $this->post('/gastos/' . $gasto->id_gasto . '/anular', [
+        $response = $this->post('/gastos/'.$gasto->id_gasto.'/anular', [
             'motivo_anulacion' => 'Gasto duplicado',
         ]);
 

@@ -10,6 +10,7 @@ class CuentaPorCobrar extends Model
     use HasFactory;
 
     protected $table = 'cuentas_por_cobrar';
+
     protected $primaryKey = 'id_cuenta';
 
     protected $fillable = [
@@ -53,10 +54,10 @@ class CuentaPorCobrar extends Model
     public function getMontoPendienteAttribute()
     {
         $totalPagado = $this->pagoDetalles()
-                            ->whereHas('pago', function($q) {
-                                $q->where('estado', 'CONFIRMADO');
-                            })
-                            ->sum('monto_aplicado');
+            ->whereHas('pago', function ($q) {
+                $q->where('estado', 'CONFIRMADO');
+            })
+            ->sum('monto_aplicado');
 
         return round($this->monto_original - $totalPagado - $this->descuento + $this->recargo, 2);
     }
@@ -78,10 +79,10 @@ class CuentaPorCobrar extends Model
         }
 
         $totalPagado = $this->pagoDetalles()
-                            ->whereHas('pago', function ($q) {
-                                $q->where('estado', 'CONFIRMADO');
-                            })
-                            ->sum('monto_aplicado');
+            ->whereHas('pago', function ($q) {
+                $q->where('estado', 'CONFIRMADO');
+            })
+            ->sum('monto_aplicado');
 
         $total = $this->monto_original - $this->descuento + $this->recargo;
 

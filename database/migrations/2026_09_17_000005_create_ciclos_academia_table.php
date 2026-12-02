@@ -30,13 +30,13 @@ return new class extends Migration
             $table->index('id_facultad', 'idx_ciclos_facultad');
 
             $table->foreign('id_facultad', 'fk_ciclos_facultad')
-                  ->references('id_facultad')
-                  ->on('facultades')
-                  ->onUpdate('cascade');
+                ->references('id_facultad')
+                ->on('facultades')
+                ->onUpdate('cascade');
             $table->foreign('id_periodo', 'fk_ciclos_periodo')
-                  ->references('id_periodo')
-                  ->on('periodos_academicos')
-                  ->onUpdate('cascade');
+                ->references('id_periodo')
+                ->on('periodos_academicos')
+                ->onUpdate('cascade');
         });
     }
 

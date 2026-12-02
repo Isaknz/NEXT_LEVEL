@@ -13,7 +13,7 @@ class AlumnoFactory extends Factory
     public function definition(): array
     {
         return [
-            'codigo' => 'AL-' . fake()->unique()->numerify('####'),
+            'codigo' => 'AL-'.fake()->unique()->numerify('####'),
             'dni' => fake()->unique()->numerify('########'),
             'nombres' => fake()->firstName(),
             'apellidos' => fake()->lastName(),

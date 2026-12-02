@@ -41,7 +41,7 @@ class ProfileController extends Controller
             $user->email_verified_at = null;
         }
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $user->password = $validated['password'];
         }
 

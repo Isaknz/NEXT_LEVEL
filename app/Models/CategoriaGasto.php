@@ -10,6 +10,7 @@ class CategoriaGasto extends Model
     use HasFactory;
 
     protected $table = 'categorias_gasto';
+
     protected $primaryKey = 'id_categoria_gasto';
 
     protected $fillable = [

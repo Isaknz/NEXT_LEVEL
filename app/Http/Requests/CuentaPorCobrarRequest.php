@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ConceptoCobro;
+use App\Models\Matricula;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -59,8 +61,8 @@ class CuentaPorCobrarRequest extends FormRequest
             // El concepto debe aplicar a la modalidad de la matrícula:
             // no se puede cobrar MENSUALIDAD (solo escolar) a un alumno
             // de academia ni PENSION_CICLO a uno escolar.
-            $matricula = \App\Models\Matricula::find($this->input('id_matricula'));
-            $concepto = \App\Models\ConceptoCobro::find($this->input('id_concepto'));
+            $matricula = Matricula::find($this->input('id_matricula'));
+            $concepto = ConceptoCobro::find($this->input('id_concepto'));
 
             if ($matricula && $concepto
                 && $concepto->modalidad_aplicable !== 'AMBOS'

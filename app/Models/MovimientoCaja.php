@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MovimientoCaja extends Model
 {
     protected $table = 'movimientos_caja';
+
     protected $primaryKey = 'id_movimiento';
 
     protected $fillable = [

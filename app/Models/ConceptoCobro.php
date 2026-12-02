@@ -10,6 +10,7 @@ class ConceptoCobro extends Model
     use HasFactory;
 
     protected $table = 'conceptos_cobro';
+
     protected $primaryKey = 'id_concepto';
 
     protected $fillable = [

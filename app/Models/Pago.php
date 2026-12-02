@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class Pago extends Model
 {
     protected $table = 'pagos';
+
     protected $primaryKey = 'id_pago';
 
     protected $fillable = [
@@ -79,12 +80,12 @@ class Pago extends Model
                 $q->where(function ($inner) use ($request) {
                     $q2 = $request->busqueda;
                     $inner->where('codigo', 'LIKE', "%{$q2}%")
-                          ->orWhere('numero_operacion', 'LIKE', "%{$q2}%")
-                          ->orWhereHas('matricula.alumno', function ($sub) use ($q2) {
-                              $sub->where('nombres', 'LIKE', "%{$q2}%")
-                                  ->orWhere('apellidos', 'LIKE', "%{$q2}%")
-                                  ->orWhere('dni', 'LIKE', "%{$q2}%");
-                          });
+                        ->orWhere('numero_operacion', 'LIKE', "%{$q2}%")
+                        ->orWhereHas('matricula.alumno', function ($sub) use ($q2) {
+                            $sub->where('nombres', 'LIKE', "%{$q2}%")
+                                ->orWhere('apellidos', 'LIKE', "%{$q2}%")
+                                ->orWhere('dni', 'LIKE', "%{$q2}%");
+                        });
                 });
             });
     }

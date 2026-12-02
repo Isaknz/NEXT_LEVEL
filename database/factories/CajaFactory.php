@@ -13,7 +13,7 @@ class CajaFactory extends Factory
     public function definition(): array
     {
         return [
-            'codigo' => 'CAJ-' . fake()->unique()->numerify('###'),
+            'codigo' => 'CAJ-'.fake()->unique()->numerify('###'),
             'nombre' => fake()->unique()->randomElement(['Caja Principal', 'Caja Secundaria', 'Banco BCP']),
             'tipo' => fake()->randomElement(['EFECTIVO', 'BANCO', 'BILLETERA_DIGITAL']),
             'estado' => 'ACTIVA',

@@ -226,7 +226,8 @@ class RestablecerClaveTest extends TestCase
             ->assertSessionHasErrors('email');
     }
 
-    public function test_las_solicitudes_estan_limitadas_para_no_bombardear_el_correo(): void    {
+    public function test_las_solicitudes_estan_limitadas_para_no_bombardear_el_correo(): void
+    {
         Notification::fake();
 
         $gerente = User::factory()->gerente()->create(['email' => 'gerente@nextlevel.edu.pe']);

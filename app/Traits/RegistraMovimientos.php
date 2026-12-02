@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\RegistroMovimiento;
+use Illuminate\Support\Facades\Log;
 
 trait RegistraMovimientos
 {
@@ -35,7 +36,7 @@ trait RegistraMovimientos
     public static function registrarMovimiento($accion, $modulo, $entidad = null, $entidad_id = null, $descripcion = null, $valores_anteriores = null, $valores_nuevos = null)
     {
         if (! in_array($accion, self::ACCIONES_AUDITABLES, true)) {
-            \Log::error("Acción de auditoría no permitida: '{$accion}' en el módulo '{$modulo}'. Se-reverse a ACTUALIZAR.");
+            Log::error("Acción de auditoría no permitida: '{$accion}' en el módulo '{$modulo}'. Se-reverse a ACTUALIZAR.");
 
             $accion = 'ACTUALIZAR';
         }
@@ -54,7 +55,7 @@ trait RegistraMovimientos
                 'created_at' => now(),
             ]);
         } catch (\Exception $e) {
-            \Log::error('Error al registrar movimiento: ' . $e->getMessage());
+            Log::error('Error al registrar movimiento: '.$e->getMessage());
         }
     }
 }

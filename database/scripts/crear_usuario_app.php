@@ -1,4 +1,5 @@
 <?php
+
 $pw = 'nextl3v3l_2026_app!';
 $adminPw = getenv('DB_ADMIN_PASS');
 if ($adminPw === false || $adminPw === '') {
@@ -18,7 +19,7 @@ echo "Usuario creado\n";
 $nuevo = new PDO('mysql:host=127.0.0.1;port=3306;dbname=reportesnextlevel_v2;charset=utf8mb4', 'nextlevel_app', $pw, [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 ]);
-echo "Conexion OK, users: " . $nuevo->query('SELECT COUNT(*) FROM users')->fetchColumn() . "\n";
+echo 'Conexion OK, users: '.$nuevo->query('SELECT COUNT(*) FROM users')->fetchColumn()."\n";
 
 // Comprobar que NO puede tocar otras bases
 try {

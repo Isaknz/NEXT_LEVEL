@@ -37,21 +37,21 @@ return new class extends Migration
             $table->index('id_categoria_gasto', 'idx_gastos_categoria');
 
             $table->foreign('id_categoria_gasto', 'fk_gastos_categoria')
-                  ->references('id_categoria_gasto')
-                  ->on('categorias_gasto')
-                  ->onUpdate('cascade');
+                ->references('id_categoria_gasto')
+                ->on('categorias_gasto')
+                ->onUpdate('cascade');
             $table->foreign('id_caja', 'fk_gastos_caja')
-                  ->references('id_caja')
-                  ->on('cajas')
-                  ->onUpdate('cascade');
+                ->references('id_caja')
+                ->on('cajas')
+                ->onUpdate('cascade');
             $table->foreign('registrado_por', 'fk_gastos_registrado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
             $table->foreign('anulado_por', 'fk_gastos_anulado_por')
-                  ->references('id')
-                  ->on('users')
-                  ->onUpdate('cascade');
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade');
         });
     }
 

@@ -6,6 +6,7 @@ use App\Http\Requests\CajaRequest;
 use App\Models\Caja;
 use App\Models\MovimientoCaja;
 use App\Traits\RegistraMovimientos;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CajaController extends Controller
@@ -141,7 +142,7 @@ class CajaController extends Controller
                     'usuarios_id_cerrado' => auth()->id(),
                 ]);
 
-                $this->registrarMovimiento('CERRAR_CAJA', 'cajas', 'Caja', $cajaBloqueada->id_caja, "Caja cerrada: {$cajaBloqueada->codigo} con saldo final " . number_format((float) $cajaBloqueada->monto_cierre, 2));
+                $this->registrarMovimiento('CERRAR_CAJA', 'cajas', 'Caja', $cajaBloqueada->id_caja, "Caja cerrada: {$cajaBloqueada->codigo} con saldo final ".number_format((float) $cajaBloqueada->monto_cierre, 2));
             });
         } catch (\DomainException $e) {
             return back()->with('error', $e->getMessage());
@@ -193,7 +194,7 @@ class CajaController extends Controller
         return view('cajas.ajuste', compact('caja'));
     }
 
-    public function ajuste(\Illuminate\Http\Request $request, Caja $caja)
+    public function ajuste(Request $request, Caja $caja)
     {
         if ($caja->estado === 'CERRADA') {
             return back()->with('error', 'No se pueden registrar ajustes en una caja cerrada.');
@@ -218,7 +219,7 @@ class CajaController extends Controller
             'registrado_por' => auth()->id(),
         ]);
 
-        $this->registrarMovimiento('AJUSTE_CAJA', 'cajas', 'Caja', $caja->id_caja, "Ajuste {$request->tipo} por " . number_format((float) $request->monto, 2) . " en caja {$caja->codigo}");
+        $this->registrarMovimiento('AJUSTE_CAJA', 'cajas', 'Caja', $caja->id_caja, "Ajuste {$request->tipo} por ".number_format((float) $request->monto, 2)." en caja {$caja->codigo}");
 
         return redirect()->route('cajas.show', $caja)->with('success', 'Ajuste registrado correctamente.');
     }

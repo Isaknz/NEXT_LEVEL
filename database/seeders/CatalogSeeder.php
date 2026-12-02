@@ -15,9 +15,9 @@ class CatalogSeeder extends Seeder
     public function run(): void
     {
         $periodo = PeriodoAcademico::firstOrCreate(
-            ['codigo' => 'P' . now()->year],
+            ['codigo' => 'P'.now()->year],
             [
-                'nombre' => 'Periodo ' . now()->year,
+                'nombre' => 'Periodo '.now()->year,
                 'anio' => now()->year,
                 'fecha_inicio' => now()->startOfYear(),
                 'fecha_fin' => now()->endOfYear(),

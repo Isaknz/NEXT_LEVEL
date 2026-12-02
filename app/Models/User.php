@@ -71,7 +71,7 @@ class User extends Authenticatable implements MustVerifyEmailContract
      */
     public function puedeVerModulo(string $modulo): bool
     {
-        return $this->puedeAcceder($modulo . '.index');
+        return $this->puedeAcceder($modulo.'.index');
     }
 
     public function scopeFiltrar(Builder $query, Request $request): Builder
@@ -83,7 +83,7 @@ class User extends Authenticatable implements MustVerifyEmailContract
                 $q->where(function ($inner) use ($request) {
                     $b = $request->busqueda;
                     $inner->where('nombre', 'LIKE', "%{$b}%")
-                          ->orWhere('email', 'LIKE', "%{$b}%");
+                        ->orWhere('email', 'LIKE', "%{$b}%");
                 });
             });
     }

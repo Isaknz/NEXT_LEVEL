@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Alumno;
+use App\Models\Nivel;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -75,7 +77,7 @@ class MatriculaRequest extends FormRequest
         $validator->after(function ($validator) {
             // La modalidad y el nivel deben ser coherentes: las matrículas
             // de academia usan el nivel ACADEMIA y las escolares nunca.
-            $nivel = \App\Models\Nivel::find($this->input('id_nivel'));
+            $nivel = Nivel::find($this->input('id_nivel'));
             $esAcademia = $nivel?->codigo === 'ACA';
             $modalidad = $this->input('modalidad');
 
@@ -89,7 +91,7 @@ class MatriculaRequest extends FormRequest
 
             // La modalidad del alumno debe coincidir con la de la matricula.
             if ($this->filled('id_alumno') && $modalidad) {
-                $modalidadAlumno = \App\Models\Alumno::where('id_alumno', $this->input('id_alumno'))->value('modalidad');
+                $modalidadAlumno = Alumno::where('id_alumno', $this->input('id_alumno'))->value('modalidad');
                 if ($modalidadAlumno && $modalidadAlumno !== $modalidad) {
                     $validator->errors()->add('modalidad', 'La modalidad no coincide con la del alumno seleccionado.');
                 }

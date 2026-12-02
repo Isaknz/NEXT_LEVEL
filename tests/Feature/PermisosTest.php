@@ -88,7 +88,7 @@ class PermisosTest extends TestCase
         $this->assertSame(
             $permitido,
             Permisos::permite($rol, $ruta),
-            "El rol '{$rol}' sobre '{$ruta}' debía estar " . ($permitido ? 'permitido' : 'denegado')
+            "El rol '{$rol}' sobre '{$ruta}' debía estar ".($permitido ? 'permitido' : 'denegado')
         );
     }
 
